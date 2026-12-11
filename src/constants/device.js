@@ -6,7 +6,9 @@ const android = Platform.OS === 'android';
 const iOS = Platform.OS === 'ios';
 const web = Platform.OS === 'web';
 const windowInfo = Dimensions.get('window');
-const { height, width } = windowInfo;
+const { height } = windowInfo;
+// on web the app is shown in a phone-sized column (see App.js)
+const width = web ? Math.min(windowInfo.width, 430) : windowInfo.width;
 const aspectRatio = height / width;
 
 // is iPad

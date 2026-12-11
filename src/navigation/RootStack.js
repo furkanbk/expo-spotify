@@ -8,6 +8,12 @@ import TabNavigation from './TabNavigation';
 // screens
 import ModalMusicPlayer from '../screens/ModalMusicPlayer';
 import ModalMoreOptions from '../screens/ModalMoreOptions';
+import { ConfirmDialog, CreateSheet, ManageSheet, PlaylistMenu } from '../screens/smart/Sheets';
+import { SmartBuilding, SmartIntro, SmartName, SmartPick } from '../screens/smart/CreateFlow';
+import { AddToPlaylist } from '../screens/smart/PlaylistScreens';
+
+const sheet = { headerShown: false, presentation: 'transparentModal', animation: 'fade' };
+const step = { headerShown: false, presentation: 'card', animation: 'slide_from_right' };
 
 const Stack = createNativeStackNavigator();
 
@@ -43,6 +49,17 @@ function RootStack() {
             presentation: 'transparentModal'
           }}
         />
+
+        {/* Smart Playlists */}
+        <Stack.Screen name="CreateSheet" component={CreateSheet} options={sheet} />
+        <Stack.Screen name="PlaylistMenu" component={PlaylistMenu} options={sheet} />
+        <Stack.Screen name="ManageSheet" component={ManageSheet} options={sheet} />
+        <Stack.Screen name="ConfirmDialog" component={ConfirmDialog} options={sheet} />
+        <Stack.Screen name="SmartIntro" component={SmartIntro} options={step} />
+        <Stack.Screen name="SmartPick" component={SmartPick} options={step} />
+        <Stack.Screen name="SmartName" component={SmartName} options={step} />
+        <Stack.Screen name="SmartBuilding" component={SmartBuilding} options={{ ...step, animation: 'fade', gestureEnabled: false }} />
+        <Stack.Screen name="AddToPlaylist" component={AddToPlaylist} options={{ headerShown: false, presentation: 'modal', animation: 'slide_from_bottom' }} />
       </Stack.Navigator>
     </NavigationContainer>
   );

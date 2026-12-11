@@ -1,7 +1,11 @@
 // app fonts
-const spotifyLight = require('../assets/fonts/spotify-light.ttf');
-const spotifyRegular = require('../assets/fonts/spotify-regular.ttf');
-const spotifyBold = require('../assets/fonts/spotify-bold.ttf');
+// Figtree (open source, SIL OFL) stands in for Spotify's proprietary
+// Circular font. The keys stay the same so every screen keeps working.
+import {
+  Figtree_300Light as spotifyLight,
+  Figtree_400Regular as spotifyRegular,
+  Figtree_700Bold as spotifyBold
+} from '@expo-google-fonts/figtree';
 
 export default [
   {

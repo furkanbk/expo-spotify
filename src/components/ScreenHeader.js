@@ -9,7 +9,7 @@ import { colors, device, gStyle } from '../constants';
 // components
 import TouchIcon from './TouchIcon';
 
-function ScreenHeader({ showBack, title }) {
+function ScreenHeader({ showBack = false, title }) {
   const navigation = useNavigation();
 
   return (
@@ -32,9 +32,6 @@ function ScreenHeader({ showBack, title }) {
   );
 }
 
-ScreenHeader.defaultProps = {
-  showBack: false
-};
 
 ScreenHeader.propTypes = {
   // required

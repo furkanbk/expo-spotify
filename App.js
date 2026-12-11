@@ -1,5 +1,5 @@
 import * as React from 'react';
-import { StatusBar } from 'react-native';
+import { Platform, StatusBar, View } from 'react-native';
 import * as SplashScreen from 'expo-splash-screen';
 import { func } from './src/constants';
 
@@ -8,6 +8,10 @@ import RootStack from './src/navigation/RootStack';
 
 // app context state
 import AppState from './src/context/AppState';
+
+// Smart Playlists prototype state + toast
+import { SmartProvider } from './src/smart/store';
+import { Toast } from './src/smart/ui';
 
 function App() {
   const [isLoading, setIsLoading] = React.useState(true);
@@ -48,11 +52,28 @@ function App() {
 
   return (
     <AppState>
-      <StatusBar barStyle="light-content" />
+      <SmartProvider>
+        <StatusBar barStyle="light-content" />
 
-      <RootStack />
+        {/* on web, show the app in a phone-sized column */}
+        <View style={Platform.OS === 'web' ? webFrame : { flex: 1 }}>
+          <RootStack />
+          <Toast />
+        </View>
+      </SmartProvider>
     </AppState>
   );
 }
+
+const webFrame = {
+  flex: 1,
+  width: '100%',
+  maxWidth: 430,
+  marginHorizontal: 'auto',
+  overflow: 'hidden',
+  borderLeftWidth: 1,
+  borderRightWidth: 1,
+  borderColor: '#222222'
+};
 
 export default App;

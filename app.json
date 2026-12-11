@@ -6,7 +6,11 @@
     "slug": "spotifyclone",
     "privacy": "public",
     "version": "0.5.0",
-    "platforms": ["android", "ios", "web"],
+    "platforms": [
+      "android",
+      "ios",
+      "web"
+    ],
     "githubUrl": "https://github.com/calebnance/expo-spotify",
     "orientation": "portrait",
     "primaryColor": "#181414",
@@ -19,13 +23,21 @@
     "updates": {
       "fallbackToCacheTimeout": 0
     },
-    "assetBundlePatterns": ["**/*"],
+    "assetBundlePatterns": [
+      "**/*"
+    ],
     "android": {
       "versionCode": 50
     },
     "ios": {
       "buildNumber": "0.5.0",
       "supportsTablet": true
-    }
+    },
+    "plugins": [
+      "expo-splash-screen",
+      "expo-font",
+      "expo-asset",
+      "expo-status-bar"
+    ]
   }
 }

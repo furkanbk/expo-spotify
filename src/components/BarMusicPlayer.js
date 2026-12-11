@@ -5,7 +5,7 @@ import { useNavigation } from '@react-navigation/native';
 import { FontAwesome } from '@expo/vector-icons';
 import { colors, device, gStyle } from '../constants';
 
-function BarMusicPlayer({ song }) {
+function BarMusicPlayer({ song = null }) {
   const navigation = useNavigation();
 
   // local state
@@ -60,9 +60,6 @@ function BarMusicPlayer({ song }) {
   );
 }
 
-BarMusicPlayer.defaultProps = {
-  song: null
-};
 
 BarMusicPlayer.propTypes = {
   // optional

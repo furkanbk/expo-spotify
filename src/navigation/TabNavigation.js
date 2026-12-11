@@ -20,6 +20,7 @@ const Tab = createBottomTabNavigator();
 function TabNavigation() {
   return (
     <Tab.Navigator
+      initialRouteName="StackLibrary"
       screenOptions={({ route }) => ({
         headerShown: false,
         tabBarIcon: ({ active }) => {
@@ -56,7 +57,7 @@ function TabNavigation() {
         name="StackLibrary"
         component={StackLibrary}
         options={{
-          tabBarLabel: 'Library'
+          tabBarLabel: 'Your Library'
         }}
       />
     </Tab.Navigator>

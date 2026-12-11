@@ -8,6 +8,7 @@ import { colors, device, func, gStyle, images } from '../constants';
 // components
 import ModalHeader from '../components/ModalHeader';
 import TouchIcon from '../components/TouchIcon';
+import { Cover } from '../smart/ui';
 
 // context
 import Context from '../context';
@@ -39,7 +40,11 @@ function ModalMusicPlayer(props) {
       />
 
       <View style={gStyle.p3}>
-        <Image source={images[currentSongData.image]} style={styles.image} />
+        {currentSongData.gradient ? (
+          <Cover gradient={currentSongData.gradient} size={device.width - 48} />
+        ) : (
+          <Image source={images[currentSongData.image]} style={styles.image} />
+        )}
 
         <View style={[gStyle.flexRowSpace, styles.containerDetails]}>
           <View style={styles.containerSong}>

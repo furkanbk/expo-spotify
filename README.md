@@ -1,116 +1,75 @@
-# Spotify Smart Playlists: a clickable prototype
+# Spotify Smart Playlists prototype
 
-A product prototype of **Smart Playlists**, a feature idea for Spotify:
+## What this app is
 
-> **One playlist that stays in sync with your others.**
-> Pick two or more of your playlists. They are combined into one, duplicates are skipped, and songs you add to a source later show up in the mix on their own.
+A Spotify look-alike app (React Native / Expo) used as a base to prototype one new feature: **Smart Playlists**. The Spotify copy comes from [calebnance/expo-spotify](https://github.com/calebnance/expo-spotify). The Smart Playlist screens and logic were added on top for a Harbour.Space product management class.
 
-It is built on top of [calebnance/expo-spotify](https://github.com/calebnance/expo-spotify), an open-source Spotify UI clone in React Native / Expo, so the feature can be tried inside a familiar Spotify-style app instead of on static frames. It was made for the Technical Product Management module at Harbour.Space.
+It is an unofficial student prototype, not affiliated with Spotify. Songs and playlists are mock data and no audio plays.
 
-This is a prototype, not a Spotify product. Songs, playlists and syncing are mocked (see [What is real and what is mocked](#what-is-real-and-what-is-mocked)).
+## The Smart Playlist feature
 
-## Table of Contents
+**One playlist that stays in sync with your others.**
 
-- [The user story](#the-user-story)
-- [Run it](#run-it)
-- [Try the flow](#try-the-flow)
-- [What is real and what is mocked](#what-is-real-and-what-is-mocked)
-- [Where the code is](#where-the-code-is)
-- [Changes from the original app](#changes-from-the-original-app)
-- [Credits](#credits)
+- Pick 2 or more of your playlists. They are combined into one playlist.
+- Songs that appear in more than one source are only added once.
+- When you add a song to a source playlist later, it shows up in the Smart Playlist on its own, marked as new.
+- You can edit the sources, turn auto-sync off or on, or delete the Smart Playlist. Your source playlists are never changed.
 
-## The user story
+The core moment, from the Step 2 flowchart: Alex creates *Workout Mix* on Day 1. On Day 4 they add one song to *Gym Rap* only, and it appears in Workout Mix by itself.
 
-**Alex, 24, a heavy curator** with 50+ playlists that overlap. For the gym, Alex wants Gym Rap, Old School Hip-Hop and Running 170 BPM together, without the same song playing twice and without copying songs around by hand.
-
-| When | What Alex does | What the app does |
-|---|---|---|
-| **Day 1 · Create** | Taps **+** → **Smart Playlist**, picks 3 playlists, names it *Workout Mix* | Combines 162 songs, skips 20 duplicates → **142 songs**, and links the sources |
-| **Day 1 · Enjoy** | Shuffles it, downloads it | It plays like any playlist, with a SMART tag, sync status and source chips |
-| **Day 4 · Sync** | Adds *Not Like Us* to **Gym Rap only** | The song appears in Workout Mix automatically (**143 songs**), marked *New · from Gym Rap* |
-| **Week 2 · Manage** | Adds Pre-Game Hype as a fourth source | +32 new songs, 6 more duplicates skipped → **174 songs** |
-
-There is also a second way in: the **⋯** menu of any playlist has **Combine into Smart Playlist**, which starts with that playlist already ticked.
+![Smart Playlists flow: Day 1 Workout Mix is created; Day 4 a song added to Gym Rap syncs into it](docs/smart-playlists-flow.png)
 
 ## Run it
 
-You need [Node.js](https://nodejs.org) 22.13 or newer (React Native 0.88 requires it).
+1. Install [Node.js](https://nodejs.org) 22.13 or newer.
+2. Get the code and install it:
 
-```bash
-git clone https://github.com/furkanbk/expo-spotify.git
-cd expo-spotify
-npm install
-npm run web
-```
+   ```bash
+   git clone https://github.com/furkanbk/expo-spotify.git
+   cd expo-spotify
+   npm install
+   ```
 
-Open **http://localhost:8081**. On a desktop browser the app is shown in a phone-width column. For the closest phone feel, open the browser's device toolbar (Chrome: F12, then Ctrl+Shift+M) and pick a phone.
+3. Start it:
 
-Everything is kept in memory, so **reloading the page starts again from Day 1**.
+   ```bash
+   npm run web
+   ```
 
-## Try the flow
+4. Open **http://localhost:8081**. For a phone-like view in Chrome, press F12, then Ctrl+Shift+M, and pick a phone.
+
+Reloading the page resets everything to the start.
+
+## Test the feature
 
 **Day 1: create it**
-1. The app opens on **Your Library**. Tap **+** (top right), then **Smart Playlist**.
-2. Read the one-time intro and tap **Get started**.
-3. Tick **Gym Rap**, **Old School Hip-Hop** and **Running 170 BPM**. Next stays disabled until 2 are ticked. The footer counts songs and duplicates as you go.
-4. Name it **Workout Mix** and tap **Create**. After the short "Combining…" screen, the playlist opens on its own.
-5. Go back: Workout Mix is in the Library, with a **Smart Playlists** filter chip.
 
-**Day 4: the sync moment**
+1. The app opens on **Your Library**. Tap **+** (top right).
+2. Tap **Smart Playlist** (marked NEW), then **Get started**.
+3. Tick **Gym Rap**, **Old School Hip-Hop** and **Running 170 BPM**.
+   ✅ Next stays disabled with only 1 ticked. With 3 the footer shows *162 songs, 20 duplicates will be skipped → 142 songs*.
+4. Tap **Next**, rename it to **Workout Mix**, tap **Create**.
+   ✅ A short "Combining 3 playlists…" screen, then Workout Mix opens: SMART tag, *Synced just now · 3 sources · 142 songs*.
+5. Tap **‹** (back).
+   ✅ Workout Mix is at the top of the Library, and a **Smart Playlists** filter chip appears.
 
-6. Open **Discover Weekly**, tap **⋮** on **Not Like Us**, tick **Gym Rap**, tap **Done**.
-7. Wait about 3 seconds (the simulated server sync), then open **Workout Mix**. The song is on top, highlighted, with a toast that lets you play it.
+**Day 4: add a song once, it syncs**
+
+6. Open **Discover Weekly**, tap **⋮** next to **Not Like Us**, tick **Gym Rap** only, tap **Done**.
+7. Go back, wait about 3 seconds, then open **Workout Mix**.
+   ✅ *143 songs*. Not Like Us is on top, marked *New · from Gym Rap*, with a toast you can tap to play it.
 
 **Week 2: manage it**
 
 8. On Workout Mix, tap **⋯** (the third icon, after download and invite).
-9. **Edit sources**: add **Pre-Game Hype** and save. Workout Mix syncs to 174 songs.
-10. **Auto-sync** switch: turning it off asks for confirmation. When it's off, the playlist keeps its songs but stops picking up new ones. Turning it back on catches up straight away.
-11. **Delete Smart Playlist**: asks for confirmation, then goes back to the Library. The source playlists are untouched.
+9. Tap **Edit sources**, tick **Pre-Game Hype**.
+   ✅ The footer shows *+32 new songs · 6 duplicates skipped*. Tap **Save**: "Syncing…", then *175 songs*.
+10. Tap **⋯** and switch **Auto-sync** off.
+    ✅ A confirm dialog. **Cancel** goes back to the menu. **Turn off** makes the status show *Auto-sync off*.
+11. Tap **⋯** → **Delete Smart Playlist** → **Delete**.
+    ✅ Back in the Library, Workout Mix is gone, and Gym Rap still has its songs.
 
-**Second way in:** in the Library, tap **⋮** on Gym Rap (or long-press it) → **Combine into Smart Playlist**.
+**Second way in**
 
-## What is real and what is mocked
-
-| Works | Mocked |
-|---|---|
-| The whole create / sync / edit / auto-sync / delete flow, with live song and duplicate counts | The music library: 8 playlists and 184 well-known songs, laid out so the story numbers add up |
-| Duplicate skipping, new-song detection and the "from which source" label | The server sync: a 2.5-second timer after you add a song to a source |
-| Navigation between all screens, sheets and dialogs | **No audio.** Play opens the player screen, but nothing plays |
-| | Covers are colour gradients, not album art |
-| | Nothing is saved: a page reload resets everything |
-| | Buttons outside the feature (Blend, Share, New playlist…) only show a short "existing Spotify flow" message |
-
-## Where the code is
-
-```
-src/smart/                      the feature's logic and building blocks
-  data.js                       mock songs and playlists
-  logic.js                      combine, dedupe, sync (plain functions, no React)
-  store.js                      app state: create, edit sources, auto-sync, delete, add song
-  ui.js                         covers, collage, sync icon, toggles, sheets, toast
-  PlaylistLayout.js             the shared playlist page layout
-src/screens/smart/
-  CreateFlow.js                 Intro, Pick sources / Edit sources, Name & cover, Building
-  PlaylistScreens.js            Smart Playlist page, normal playlist page, Add to playlist
-  Sheets.js                     Create sheet, playlist menu, Manage menu, confirm dialogs
-src/screens/Library.js          Your Library with the Smart Playlist entry points
-src/navigation/                 where the new screens are registered
-```
-
-## Changes from the original app
-
-Besides the feature itself, this fork:
-
-- upgrades to **Expo SDK 58**, React 19, React Native 0.88 and React Navigation 7, and uses npm instead of yarn;
-- replaces `defaultProps` with default parameter values (React 19 ignores `defaultProps` on function components, which made the tab bar icons huge);
-- swaps the bundled Spotify fonts for **Figtree** (open source, from Google Fonts);
-- shows the app in a phone-width column on web, uses Spotify green as the accent colour, and opens on Your Library.
-
-The linting setup of the original README was not carried over.
-
-## Credits
-
-- Base app: [expo-spotify](https://github.com/calebnance/expo-spotify) by [Caleb Nance](https://github.com/calebnance).
-- Font: [Figtree](https://fonts.google.com/specimen/Figtree) via `@expo-google-fonts/figtree`.
-- Spotify is a trademark of Spotify AB. This is an unofficial student prototype, not affiliated with or endorsed by Spotify.
+12. In the Library, tap **⋮** next to **Gym Rap** (or long-press it) → **Combine into Smart Playlist**.
+    ✅ Pick sources opens with Gym Rap already ticked, and the intro is skipped.

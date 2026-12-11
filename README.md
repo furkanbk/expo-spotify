@@ -1,141 +1,116 @@
-# Spotify: UI Clone with React Native / Expo
+# Spotify Smart Playlists: a clickable prototype
 
-web demo: [Expo Spotify](https://expo-spotify.vercel.app)
+A product prototype of **Smart Playlists**, a feature idea for Spotify:
 
-[![follow @calebnance](https://img.shields.io/twitter/follow/calebnance.svg?style=for-the-badge&logo=TWITTER&logoColor=FFFFFF&labelColor=00aced&logoWidth=20&color=lightgray)](https://twitter.com/calebnance)
+> **One playlist that stays in sync with your others.**
+> Pick two or more of your playlists. They are combined into one, duplicates are skipped, and songs you add to a source later show up in the mix on their own.
 
-<p align="center">
-  <img src="screenshots/screenshare-4.jpg?raw=true" />
-</p>
+It is built on top of [calebnance/expo-spotify](https://github.com/calebnance/expo-spotify), an open-source Spotify UI clone in React Native / Expo, so the feature can be tried inside a familiar Spotify-style app instead of on static frames. It was made for the Technical Product Management module at Harbour.Space.
+
+This is a prototype, not a Spotify product. Songs, playlists and syncing are mocked (see [What is real and what is mocked](#what-is-real-and-what-is-mocked)).
 
 ## Table of Contents
 
-- [Install & Build](#install--build)
-- [Features](#features)
-- [Linting](#linting)
-- [Expo Web](#expo-web)
-- [Release Notes](#release-notes)
+- [The user story](#the-user-story)
+- [Run it](#run-it)
+- [Try the flow](#try-the-flow)
+- [What is real and what is mocked](#what-is-real-and-what-is-mocked)
+- [Where the code is](#where-the-code-is)
+- [Changes from the original app](#changes-from-the-original-app)
+- [Credits](#credits)
 
-## Install & Build
+## The user story
 
-First, make sure you have Expo CLI installed: `npm install -g expo-cli`
+**Alex, 24, a heavy curator** with 50+ playlists that overlap. For the gym, Alex wants Gym Rap, Old School Hip-Hop and Running 170 BPM together, without the same song playing twice and without copying songs around by hand.
 
-**Install:**
+| When | What Alex does | What the app does |
+|---|---|---|
+| **Day 1 · Create** | Taps **+** → **Smart Playlist**, picks 3 playlists, names it *Workout Mix* | Combines 162 songs, skips 20 duplicates → **142 songs**, and links the sources |
+| **Day 1 · Enjoy** | Shuffles it, downloads it | It plays like any playlist, with a SMART tag, sync status and source chips |
+| **Day 4 · Sync** | Adds *Not Like Us* to **Gym Rap only** | The song appears in Workout Mix automatically (**143 songs**), marked *New · from Gym Rap* |
+| **Week 2 · Manage** | Adds Pre-Game Hype as a fourth source | +32 new songs, 6 more duplicates skipped → **174 songs** |
+
+There is also a second way in: the **⋯** menu of any playlist has **Combine into Smart Playlist**, which starts with that playlist already ticked.
+
+## Run it
+
+You need [Node.js](https://nodejs.org) 22.13 or newer (React Native 0.88 requires it).
 
 ```bash
-yarn
+git clone https://github.com/furkanbk/expo-spotify.git
+cd expo-spotify
+npm install
+npm run web
 ```
 
-**Run Project Locally:**
+Open **http://localhost:8081**. On a desktop browser the app is shown in a phone-width column. For the closest phone feel, open the browser's device toolbar (Chrome: F12, then Ctrl+Shift+M) and pick a phone.
 
-```bash
-yarn dev
+Everything is kept in memory, so **reloading the page starts again from Day 1**.
+
+## Try the flow
+
+**Day 1: create it**
+1. The app opens on **Your Library**. Tap **+** (top right), then **Smart Playlist**.
+2. Read the one-time intro and tap **Get started**.
+3. Tick **Gym Rap**, **Old School Hip-Hop** and **Running 170 BPM**. Next stays disabled until 2 are ticked. The footer counts songs and duplicates as you go.
+4. Name it **Workout Mix** and tap **Create**. After the short "Combining…" screen, the playlist opens on its own.
+5. Go back: Workout Mix is in the Library, with a **Smart Playlists** filter chip.
+
+**Day 4: the sync moment**
+
+6. Open **Discover Weekly**, tap **⋮** on **Not Like Us**, tick **Gym Rap**, tap **Done**.
+7. Wait about 3 seconds (the simulated server sync), then open **Workout Mix**. The song is on top, highlighted, with a toast that lets you play it.
+
+**Week 2: manage it**
+
+8. On Workout Mix, tap **⋯** (the third icon, after download and invite).
+9. **Edit sources**: add **Pre-Game Hype** and save. Workout Mix syncs to 174 songs.
+10. **Auto-sync** switch: turning it off asks for confirmation. When it's off, the playlist keeps its songs but stops picking up new ones. Turning it back on catches up straight away.
+11. **Delete Smart Playlist**: asks for confirmation, then goes back to the Library. The source playlists are untouched.
+
+**Second way in:** in the Library, tap **⋮** on Gym Rap (or long-press it) → **Combine into Smart Playlist**.
+
+## What is real and what is mocked
+
+| Works | Mocked |
+|---|---|
+| The whole create / sync / edit / auto-sync / delete flow, with live song and duplicate counts | The music library: 8 playlists and 184 well-known songs, laid out so the story numbers add up |
+| Duplicate skipping, new-song detection and the "from which source" label | The server sync: a 2.5-second timer after you add a song to a source |
+| Navigation between all screens, sheets and dialogs | **No audio.** Play opens the player screen, but nothing plays |
+| | Covers are colour gradients, not album art |
+| | Nothing is saved: a page reload resets everything |
+| | Buttons outside the feature (Blend, Share, New playlist…) only show a short "existing Spotify flow" message |
+
+## Where the code is
+
+```
+src/smart/                      the feature's logic and building blocks
+  data.js                       mock songs and playlists
+  logic.js                      combine, dedupe, sync (plain functions, no React)
+  store.js                      app state: create, edit sources, auto-sync, delete, add song
+  ui.js                         covers, collage, sync icon, toggles, sheets, toast
+  PlaylistLayout.js             the shared playlist page layout
+src/screens/smart/
+  CreateFlow.js                 Intro, Pick sources / Edit sources, Name & cover, Building
+  PlaylistScreens.js            Smart Playlist page, normal playlist page, Add to playlist
+  Sheets.js                     Create sheet, playlist menu, Manage menu, confirm dialogs
+src/screens/Library.js          Your Library with the Smart Playlist entry points
+src/navigation/                 where the new screens are registered
 ```
 
-## Features
+## Changes from the original app
 
-- Expo SDK 48
-- iOS, Android and PWA (Web App)
-- React Navigation v6
-- React Context
-- PropTypes
+Besides the feature itself, this fork:
 
-## Linting
+- upgrades to **Expo SDK 58**, React 19, React Native 0.88 and React Navigation 7, and uses npm instead of yarn;
+- replaces `defaultProps` with default parameter values (React 19 ignores `defaultProps` on function components, which made the tab bar icons huge);
+- swaps the bundled Spotify fonts for **Figtree** (open source, from Google Fonts);
+- shows the app in a phone-width column on web, uses Spotify green as the accent colour, and opens on Your Library.
 
-- run: `yarn lint` for a list of linting warnings/error in cli
-- prettier and airbnb config
-- make sure you have [prettier package](https://atom.io/packages/prettier-atom) installed on your atom/vscode editor
-- then make sure to enable these options (packages → prettier):
-  - eslint integration
-  - stylelint integration
-  - automatic format on save (toggle format on save)
-- be aware of the `.prettierignore` file
+The linting setup of the original README was not carried over.
 
-**Update Linting Packages:**
+## Credits
 
-```
-yarn add @babel/core eslint-config-airbnb eslint-config-prettier eslint-plugin-import eslint-plugin-import-helpers eslint-plugin-jsx-a11y eslint-plugin-prettier eslint-plugin-react eslint-plugin-react-hooks eslint-plugin-react-native prettier --dev
-```
-
-## Expo Web
-
-Currently Expo Web support is **not production ready**, but if you want to see how this project looks on the web as a PWA (Progressive Web App)... using [react-native-web](https://github.com/necolas/react-native-web) and react-dom.
-
-[PWA: Expo Spotify](https://expo-spotify.calebnance.now.sh) looks best on a mobile device, but not bad on desktop!
-
-**Dev with Expo Web**
-
-- Remove node_modules if they exist: `rm -rf nodes_modules`
-- Install/Re-install: `yarn`
-- Start development: `yarn web` or `expo start --web`
-- Build PWA: `yarn web-build` or `expo build:web`
-
-a couple manual changes within `index.html` i found needed to be made so far:
-
-- **to make splash screen work:** "mobile-web-app-capable" => "apple-mobile-web-app-capable"
-- **status bar transparent:** apple-mobile-web-app-status-bar-style="default" => "black-translucent"
-- **no white background:** add background color within body{background-color: #121212; ...}
-- **check output meta:** double image meta tags
-- **check output js:** double/triple js packages
-
-## Release Notes
-
-**version 0.5.0 (current)**
-
-- upgraded to [Expo SDK 48](https://blog.expo.dev/expo-sdk-48-ccb8302e231)
-- upgraded to [Expo SDK 47](https://blog.expo.dev/expo-sdk-47-a0f6f5c038af)
-- upgraded to [Expo SDK 46](https://blog.expo.dev/expo-sdk-46-c2a1655f63f7)
-- upgraded to [Expo SDK 45](https://blog.expo.dev/expo-sdk-45-f4e332954a68)
-- upgraded to [React Navigation v6](https://reactnavigation.org/docs/getting-started)
-- upgraded to [React Navigation v5](https://reactnavigation.org/docs/5.x/getting-started)
-- Removed ScreenProps for [React Context](https://reactjs.org/docs/context.html)
-
-**version 0.4.0**
-
-- upgraded to [Expo SDK 44](https://blog.expo.dev/expo-sdk-44-4c4b8306584a)
-- upgraded to [Expo SDK 43](https://blog.expo.dev/expo-sdk-43-aa9b3c7d5541)
-- upgraded to [Expo SDK 42](https://blog.expo.io/expo-sdk-42-579aee2348b6)
-
-**version 0.3.0**
-
-- upgraded to [Expo SDK 41](https://blog.expo.io/expo-sdk-41-12cc5232f2ef)
-- upgraded to [Expo SDK 40](https://blog.expo.io/expo-sdk-40-is-now-available-d4d73e67da33)
-- upgraded to [Expo SDK 39](https://blog.expo.io/expo-sdk-39-is-now-available-4c10aa825e3f)
-- upgraded to [Expo SDK 38](https://blog.expo.io/expo-sdk-38-is-now-available-ab6cd30ca2ee)
-
-**version 0.2.0**
-
-- upgraded to [React Navigation v4](https://reactnavigation.org/docs/4.x/getting-started)
-- upgraded to [Expo SDK 37](https://blog.expo.io/expo-sdk-37-is-now-available-dd5770f066a6)
-- upgraded to [Expo SDK 36](https://blog.expo.io/expo-sdk-36-is-now-available-b91897b437fe)
-- upgraded to [Expo SDK 35](https://blog.expo.io/expo-sdk-35-is-now-available-beee0dfafbf4)
-
-**version 0.1.0**
-
-- Expo Web support
-- upgraded to [Expo SDK 34](https://blog.expo.io/expo-sdk-34-is-now-available-4f7825239319)
-- upgraded to [Expo SDK 33](https://blog.expo.io/expo-sdk-v33-0-0-is-now-available-52d1c99dfe4c)
-- started with [React Navigation v3](https://reactnavigation.org/docs/3.x/getting-started)
-- iOS and Android
-- Tab Navigation (stacks created)
-  - Home
-    - Horizontal Album component
-    - Album Screen
-      - animation opacity on header
-      - scroll sticky of shuffle button
-      - current song playing shows in album list view
-    - Album More Options (added by [@bidah](https://github.com/bidah))
-      - blur view
-      - SafeAreaView example
-      - action list with supporting icons
-    - Header animation on scroll event
-      - animation opacity on iPhoneX notch
-      - animation opacity on cog icon
-  - Search
-    - Sticky search bar (animated width)
-    - Playlists sections added (with mock data)
-  - Library
-    - Menu items from mock data
-  - Custom Bar for Music Player added to `<BottomTabBar />`
-- Modals (bottom to top)
-  - Music Player
+- Base app: [expo-spotify](https://github.com/calebnance/expo-spotify) by [Caleb Nance](https://github.com/calebnance).
+- Font: [Figtree](https://fonts.google.com/specimen/Figtree) via `@expo-google-fonts/figtree`.
+- Spotify is a trademark of Spotify AB. This is an unofficial student prototype, not affiliated with or endorsed by Spotify.
